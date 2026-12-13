@@ -1,5 +1,20 @@
 # CHOMU GX Overdrive
 
-Android APK of the CHOMU GX browser (WebView shell).
+Android app wrapping the CHOMU GX browser game in a WebView.
 
-Download the APK from the Releases page.
+## Build
+
+Requires: JDK 17, Android SDK 34, Gradle 8.7
+
+```
+cd android-app
+./gradlew assembleDebug
+```
+
+APK: `app/build/outputs/apk/debug/app-debug.apk`
+
+## App Info
+
+- Package: `com.chomugx.overdrive`
+- Min SDK: 26 (Android 8)
+- Target SDK: 34
