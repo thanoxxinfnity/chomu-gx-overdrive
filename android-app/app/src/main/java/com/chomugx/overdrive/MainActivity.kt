@@ -12,6 +12,7 @@ import androidx.appcompat.app.AppCompatActivity
 class MainActivity : AppCompatActivity() {
 
     private lateinit var webView: WebView
+    private var proxy: LocalProxy? = null
 
     @SuppressLint("SetJavaScriptEnabled")
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -24,10 +25,19 @@ class MainActivity : AppCompatActivity() {
         s.domStorageEnabled = true
         s.databaseEnabled = true
         s.mediaPlaybackRequiresUserGesture = false
+        // full-width, no clipped/zoomed viewport
         s.loadWithOverviewMode = true
         s.useWideViewPort = true
+        s.setSupportZoom(false)
+        s.builtInZoomControls = false
+        s.displayZoomControls = false
+        s.textZoom = 100
+        s.layoutAlgorithm = WebSettings.LayoutAlgorithm.NORMAL
         s.allowFileAccess = true
         s.allowContentAccess = true
+        s.allowFileAccessFromFileURLs = true
+        s.allowUniversalAccessFromFileURLs = true
+        s.mixedContentMode = WebSettings.MIXED_CONTENT_ALWAYS_ALLOW
         s.javaScriptCanOpenWindowsAutomatically = true
         s.setSupportMultipleWindows(false)
         s.cacheMode = WebSettings.LOAD_DEFAULT
@@ -38,7 +48,13 @@ class MainActivity : AppCompatActivity() {
         webView.setBackgroundColor(0xFF040406.toInt())
         webView.overScrollMode = View.OVER_SCROLL_NEVER
 
-        webView.loadUrl("file:///android_asset/index.html")
+        // Serve the UI and the /api/browse proxy from a loopback HTTP server so
+        // TURBO/LITE modes work exactly like the web build (fetch + rewrite
+        // relative URLs against a real origin instead of a file:// document).
+        val p = LocalProxy(this)
+        val port = p.start()
+        proxy = p
+        webView.loadUrl("http://127.0.0.1:$port/index.html")
     }
 
     override fun onBackPressed() {
@@ -47,5 +63,11 @@ class MainActivity : AppCompatActivity() {
         } else {
             super.onBackPressed()
         }
+    }
+
+    override fun onDestroy() {
+        proxy?.stop()
+        proxy = null
+        super.onDestroy()
     }
 }

@@ -118,26 +118,30 @@ body.rgb #rgb{display:block}
 #newtab:hover{color:var(--cyan);border-color:var(--cyan)}
 
 #omnirow{display:flex;align-items:center;gap:6px;padding:7px 10px;background:rgba(8,8,14,.7);border-bottom:1px solid var(--line);
-  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
-.nbtn{width:32px;height:32px;min-width:32px;display:flex;align-items:center;justify-content:center;font-size:14px;color:var(--dim);
-  border:1px solid var(--line);transition:all .12s;
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);flex-wrap:nowrap}
+.nbtn{width:32px;height:32px;min-width:32px;padding:0;display:inline-flex;align-items:center;justify-content:center;font-size:15px;line-height:1;color:var(--dim);
+  border:1px solid var(--line);transition:all .12s;flex:0 0 32px;
   clip-path:polygon(6px 0,100% 0,100% calc(100% - 6px),calc(100% - 6px) 100%,0 100%,0 6px)}
+.nbtn svg{width:15px;height:15px;display:block;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#navgroup{display:flex;align-items:center;gap:5px;flex:0 0 auto}
 .nbtn:hover:not(:disabled){color:var(--cyan);border-color:rgba(0,245,212,.5);text-shadow:0 0 8px rgba(0,245,212,.7)}
 .nbtn:disabled{opacity:.3;cursor:default}
-#modeSeg{display:flex;border:1px solid var(--line);height:32px;overflow:hidden;flex-shrink:0}
-#modeSeg button{padding:0 9px;font-size:8.5px;letter-spacing:1px;color:var(--dim);border-right:1px solid var(--line);transition:all .12s}
+#modeSeg{display:inline-flex;align-items:stretch;border:1px solid var(--line);height:32px;overflow:hidden;flex:0 0 auto;margin:0 6px 0 3px}
+#modeSeg button{display:inline-flex;align-items:center;height:100%;padding:0 10px;font-size:8.5px;letter-spacing:1px;color:var(--dim);border-right:1px solid var(--line);transition:all .12s;line-height:1}
 #modeSeg button:last-child{border-right:none}
 #modeSeg button.on{color:#040406;font-weight:800}
 #modeSeg button[data-m=direct].on{background:var(--cyan);box-shadow:0 0 12px rgba(0,245,212,.5)}
 #modeSeg button[data-m=turbo].on{background:var(--crimson);box-shadow:0 0 12px rgba(255,30,86,.5)}
 #modeSeg button[data-m=lite].on{background:var(--violet);box-shadow:0 0 12px rgba(139,92,246,.5)}
 #omniwrap{flex:1;position:relative;min-width:0}
-#omni{width:100%;height:32px;padding:0 38px 0 32px;color:#fff;font-size:12.5px;background:#0c0c16;border:1px solid #23233a;outline:none;
+#omni{width:100%;height:32px;padding:0 34px 0 32px;color:#fff;font-size:12.5px;background:#0c0c16;border:1px solid #23233a;outline:none;
   transition:border-color .15s,box-shadow .15s;
   clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px)}
 #omni:focus{border-color:var(--cyan);box-shadow:0 0 16px rgba(0,245,212,.25)}
 #omniico{position:absolute;left:11px;top:9px;font-size:12px;color:var(--dim);pointer-events:none}
-#star{position:absolute;right:6px;top:6px;width:22px;height:22px;color:var(--dim);font-size:13px}
+#star{position:absolute;right:7px;top:50%;transform:translateY(-50%);width:20px;height:20px;display:flex;align-items:center;justify-content:center;
+  color:var(--dim);font-size:13px;line-height:1;padding:0;border-left:1px solid transparent;transition:color .12s,border-color .12s}
+#star:hover{color:var(--cyan)}
 #star.on{color:var(--crimson);text-shadow:0 0 10px var(--crimson)}
 #sugg{position:absolute;top:36px;left:0;right:0;z-index:60;display:none;background:var(--glass2);border:1px solid rgba(0,245,212,.3);
   backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 14px 40px rgba(0,0,0,.7);
@@ -148,10 +152,13 @@ body.rgb #rgb{display:block}
 #sugg div.hl,#sugg div:hover{background:rgba(0,245,212,.09);color:#fff}
 
 #prog{height:2px;width:0;background:linear-gradient(90deg,var(--crimson),var(--cyan));box-shadow:0 0 10px var(--cyan);transition:width .25s ease;z-index:30}
-#view{flex:1;position:relative;background:var(--bg);overflow:hidden}
-.panel{position:absolute;inset:0;display:none}
+#view{flex:1;position:relative;background:var(--bg);overflow:hidden;min-height:0;width:100%}
+.panel{position:absolute;inset:0;display:none;overflow:hidden}
 .panel.on{display:block}
-.panel iframe{width:100%;height:100%;border:none;background:#fff;display:block}
+.panel iframe{position:absolute;inset:0;width:100%;height:100%;border:none;background:#fff;display:block;max-width:100%}
+.nload{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+  text-align:center;padding:24px;font-size:11px;letter-spacing:1.5px;color:var(--dim);line-height:1.8}
+.nload b{color:var(--cyan);font-size:13px;letter-spacing:2px}
 body.darkforce .panel iframe{filter:invert(.9) hue-rotate(180deg) contrast(.92) brightness(.96)}
 body.literender .panel iframe{filter:grayscale(.55) contrast(1.08)}
 body.darkforce.literender .panel iframe{filter:invert(.9) hue-rotate(180deg) grayscale(.5) contrast(.92)}
@@ -209,10 +216,19 @@ body.darkforce.literender .panel iframe{filter:invert(.9) hue-rotate(180deg) gra
 @media (max-width:780px){
   #side{position:fixed;left:0;top:0;bottom:0;transform:translateX(-105%);transition:transform .22s ease;box-shadow:20px 0 60px rgba(0,0,0,.6)}
   #side.open{transform:none}
-  #burger{display:flex}
+  #burger{display:inline-flex}
   .tab{min-width:94px;max-width:132px}
-  #modeSeg button{padding:0 6px}
+  #modeSeg button{padding:0 6px;font-size:8px}
   #status span:nth-child(n+4){display:none}
+}
+@media (max-width:420px){
+  #omnirow{gap:4px;padding:6px}
+  .nbtn{width:28px;height:28px;min-width:28px;flex-basis:28px;font-size:13px}
+  #modeSeg{height:28px}
+  #modeSeg button{padding:0 5px;font-size:7.5px;letter-spacing:.4px}
+  #omni{height:28px;font-size:12px;padding:0 30px 0 28px}
+  #omniico{left:9px;top:7px}
+  #star{width:20px;height:20px;font-size:12px;right:3px}
 }
 </style>
 <link rel="manifest" href="manifest.json">
@@ -277,11 +293,13 @@ body.darkforce.literender .panel iframe{filter:invert(.9) hue-rotate(180deg) gra
   </div>
 
   <div id="omnirow">
-    <button class="nbtn" id="burger" title="Menu">&#9776;</button>
-    <button class="nbtn" id="back" title="Back (Alt+Left)">&#8592;</button>
-    <button class="nbtn" id="fwd" title="Forward (Alt+Right)">&#8594;</button>
-    <button class="nbtn" id="reload" title="Reload (Ctrl+R)">&#8635;</button>
-    <button class="nbtn" id="home" title="Start page">&#8962;</button>
+    <div id="navgroup">
+      <button class="nbtn" id="burger" title="Menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      <button class="nbtn" id="back" title="Back (Alt+Left)"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button class="nbtn" id="fwd" title="Forward (Alt+Right)"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+      <button class="nbtn" id="reload" title="Reload (Ctrl+R)"><svg viewBox="0 0 24 24"><path d="M20.5 12a8.5 8.5 0 1 1-2.5-6M20.5 4v5h-5"/></svg></button>
+      <button class="nbtn" id="home" title="Start page"><svg viewBox="0 0 24 24"><path d="M3.5 11L12 4l8.5 7M6 9.5V20h12V9.5"/></svg></button>
+    </div>
     <div id="modeSeg" title="Tab engine mode">
       <button data-m="direct">DIRECT</button>
       <button data-m="turbo" class="on">TURBO</button>
@@ -330,6 +348,23 @@ const $ = (s) => document.querySelector(s);
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
 const hostOf = (u) => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch (_) { return String(u); } };
 const faviconOf = (u) => 'https://www.google.com/s2/favicons?sz=64&domain=' + encodeURIComponent(hostOf(u));
+/* a broken favicon otherwise shows WebView's clipped default icon: always
+   fall back to a coloured letter tile instead. */
+function mountFav(img, url) {
+  const host = hostOf(url);
+  img.alt = '';
+  img.decoding = 'async';
+  img.referrerPolicy = 'no-referrer';
+  img.onerror = () => {
+    img.onerror = null;
+    const letter = (host.charAt(0) || '?').toUpperCase();
+    img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">' +
+      '<rect width="32" height="32" rx="6" fill="#111120"/>' +
+      '<text x="16" y="22" font-family="sans-serif" font-size="16" font-weight="700" fill="#00F5D4" text-anchor="middle">' + letter + '</text></svg>');
+  };
+  img.src = faviconOf(url);
+}
 const LS = {
   get(k, d) { try { const v = localStorage.getItem('chomu.' + k); return v == null ? d : JSON.parse(v); } catch (_) { return d; } },
   set(k, v) { try { localStorage.setItem('chomu.' + k, JSON.stringify(v)); } catch (_) {} }
@@ -545,11 +580,17 @@ function omniboxTarget(raw) {
   return 'https://www.google.com/search?igu=1&q=' + encodeURIComponent(s);
 }
 
-/* per-tab source url for a given engine mode */
+/* per-tab source url for a given engine mode.
+   Inside the Android app there is no proxy server (the UI runs from file://
+   assets), so TURBO/LITE fetch the page natively and render it in the panel. */
+const NATIVE_APP = /^(file|content|android-app):/.test(location.protocol) || !!window.AndroidBridge;
+const PROXY_BASE = LS.get('proxyBase', '');
+
 function modeUrl(tab, url) {
   if (tab.mode === 'direct') return url;
   const q = '&ads=' + (S.ads ? 1 : 0) + '&auto=' + (S.autoplay ? 1 : 0) + '&third=' + (S.third ? 1 : 0);
-  return '/api/browse?url=' + encodeURIComponent(url) + '&mode=' + (tab.mode === 'lite' ? 'lite' : 'turbo') + q;
+  if (NATIVE_APP && !PROXY_BASE) return null; // native in-app render
+  return (PROXY_BASE || '') + '/api/browse?url=' + encodeURIComponent(url) + '&mode=' + (tab.mode === 'lite' ? 'lite' : 'turbo') + q;
 }
 
 function createTab(startUrl, mode) {
@@ -568,6 +609,7 @@ function createTab(startUrl, mode) {
   const fav = el('img');
   fav.src = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
   fav.style.opacity = '0';
+  fav.onerror = () => { fav.style.opacity = '0'; };
   const tt = el('span', 'tt', 'NEW TAB');
   const cl = el('button', 'cl', '\u00d7');
   cl.title = 'Close tab';
@@ -647,7 +689,7 @@ function renderStart(t) {
   const grid = el('div', 'startgrid');
   QUICK.forEach(([name, url]) => {
     const b = el('button', 'tile');
-    const img = el('img'); img.src = faviconOf(url); img.alt = ''; img.loading = 'lazy';
+    const img = el('img'); img.loading = 'lazy'; mountFav(img, url);
     img.onerror = () => img.remove();
     b.append(img, el('span', null, name));
     b.addEventListener('click', () => { navigate(t, url, true); SFX.play('hum'); });
@@ -680,7 +722,7 @@ function renderBookmarks(t) {
   if (none) none.style.display = list.length ? 'none' : 'block';
   list.forEach((bm, idx) => {
     const b = el('button', 'bm');
-    const img = el('img'); img.src = faviconOf(bm.url); img.alt = ''; img.loading = 'lazy';
+    const img = el('img'); img.loading = 'lazy'; mountFav(img, bm.url);
     const letter = el('b', null, hostOf(bm.url).charAt(0).toUpperCase());
     img.onerror = () => { img.style.display = 'none'; letter.style.display = 'flex'; };
     letter.style.display = 'none';
@@ -728,6 +770,9 @@ function loadInto(t, target) {
   if (startEl) startEl.remove();
   t.panel.dataset.kind = 'web';
 
+  const src = modeUrl(t, target);
+  if (src === null) { nativeLoad(t, target); return; }
+
   const f = el('iframe');
   f.setAttribute('referrerpolicy', 'no-referrer');
   f.dataset.mode = t.mode;
@@ -761,14 +806,84 @@ function loadInto(t, target) {
   updateTitle(t, hostOf(target));
 }
 
+/* TURBO/LITE without a proxy server (inside the Android app): fetch the page
+   natively, render it in a full-width srcdoc frame with a <base> so relative
+   links/assets resolve against the real site. No clipped icon, no grey box. */
+async function nativeLoad(t, target) {
+  t.loading = true;
+  setProgress(25);
+  setMsg('CONNECTING ' + hostOf(target).toUpperCase());
+  const note = el('div', 'nload');
+  note.innerHTML = '<b>' + hostOf(target).toUpperCase() + '</b><br>FETCHING PAGE...';
+  t.panel.appendChild(note);
+  let html = null;
+  try {
+    const r = await fetch(target, { redirect: 'follow' });
+    if (r.ok) html = await r.text();
+  } catch (_) {}
+  note.remove();
+  if (html == null) {
+    t.loading = false; setProgress(0);
+    setMsg('LOAD ERROR');
+    toast('Could not fetch ' + hostOf(target) + ' - try DIRECT mode', true);
+    SFX.play('error');
+    const err = el('div', 'nload');
+    err.innerHTML = '<b>' + hostOf(target).toUpperCase() + '</b><br>PAGE COULD NOT BE FETCHED<br><br>This site may block direct requests. Switch to DIRECT mode.';
+    t.panel.appendChild(err);
+    return;
+  }
+  if (t.mode === 'lite') html = stripToText(html, target);
+  // inject <base> so relative URLs resolve against the real site
+  const base = '<base href="' + target.replace(/"/g, '&quot;') + '">' +
+    '<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=5">' +
+    '<style>html,body{max-width:100%!important;overflow-x:hidden!important}img,video,iframe,table,pre{max-width:100%!important;height:auto}</style>';
+  if (/<head[^>]*>/i.test(html)) html = html.replace(/<head([^>]*)>/i, '<head$1>' + base);
+  else html = '<!doctype html><html><head>' + base + '</head><body>' + html + '</body></html>';
+
+  const f = el('iframe');
+  f.className = 'pageframe';
+  f.dataset.mode = t.mode;
+  f.setAttribute('sandbox', 'allow-same-origin allow-scripts allow-forms allow-popups allow-popups-to-escape-sandbox');
+  f.setAttribute('referrerpolicy', 'no-referrer');
+  f.setAttribute('allow', S.autoplay === false ? 'fullscreen; clipboard-write' : 'autoplay; fullscreen; clipboard-write');
+  f.srcdoc = html;
+  t.frame = f;
+  f.addEventListener('load', () => {
+    t.loading = false;
+    setProgress(100);
+    setTimeout(() => setProgress(0), 380);
+    setMsg('READY - ' + t.mode.toUpperCase() + ' NATIVE');
+    updateTitle(t, t.title || hostOf(target));
+    SFX.play('chime');
+  });
+  t.panel.appendChild(f);
+  t.panel.scrollTop = 0;
+  updateTitle(t, hostOf(target));
+}
+
+/* LITE: keep readable text only */
+function stripToText(html, url) {
+  try {
+    const doc = new DOMParser().parseFromString(html, 'text/html');
+    doc.querySelectorAll('script,style,noscript,iframe,svg,img,video,audio,link,meta').forEach((n) => n.remove());
+    const host = hostOf(url);
+    const title = (doc.title || host).trim();
+    const body = doc.body ? doc.body.innerHTML : '';
+    return '<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1">' +
+      '<style>body{background:#040406;color:#E8E8F2;font:15px/1.65 system-ui,Roboto,sans-serif;padding:16px 14px;max-width:100%}' +
+      'a{color:#00F5D4}h1,h2,h3{color:#fff;line-height:1.25}.hdr{font-size:10px;letter-spacing:2px;color:#8A8AA3;margin-bottom:14px}' +
+      'img{max-width:100%;height:auto}</style></head><body><div class="hdr">CHOMU GX LITE // ' + host + '</div><h2>' + title.replace(/[<>]/g, '') + '</h2>' + body + '</body></html>';
+  } catch (_) {
+    return html;
+  }
+}
+
 function updateTitle(t, title) {
   t.title = (title || 'NEW TAB').slice(0, 60);
   t.titleEl.textContent = t.title;
   if (t.id === activeId) document.title = t.title + ' - CHOMU GX';
-  const fav = faviconOf(t.url || 'https://example.com');
-  t.favEl.src = fav;
-  t.favEl.style.opacity = '1';
-  t.favEl.onerror = () => { t.favEl.style.opacity = '0'; };
+  if (t.url) { mountFav(t.favEl, t.url); t.favEl.style.opacity = '1'; }
+  else t.favEl.style.opacity = '0';
 }
 
 function reloadTab() {
@@ -847,7 +962,7 @@ function renderTiles() {
   const items = custom.map((b) => [b.title || hostOf(b.url), b.url, true]);
   items.forEach(([name, url, isCustom]) => {
     const b = el('button', 'tile');
-    const img = el('img'); img.src = faviconOf(url); img.alt = ''; img.loading = 'lazy';
+    const img = el('img'); img.loading = 'lazy'; mountFav(img, url);
     img.onerror = () => img.remove();
     const sp = el('span', null, name);
     b.append(img, sp);
